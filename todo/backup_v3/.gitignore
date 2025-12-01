@@ -1,11 +1,13 @@
 # 排除非功能代码文件
 *.1111
 *.vbs
-*.md
 *.log
 *.env
 *.env.local
 *.env.*.local
+
+# 允许README.md文件
+!README.md
 
 # 排除备份目录
 backup_*
