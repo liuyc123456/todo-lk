@@ -2,7 +2,10 @@
 *.1111
 *.vbs
 *.md
-*.json
+*.log
+*.env
+*.env.local
+*.env.*.local
 
 # 排除备份目录
 backup_*

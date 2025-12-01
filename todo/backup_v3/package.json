@@ -1,0 +1,18 @@
+{
+    "name": "work-tracker",
+    "version": "1.0.0",
+    "description": "Win10风格工作记录工具",
+    "main": "main.js",
+    "scripts": {
+      "start": "electron .",
+      "start-silent": "electron . --no-sandbox"
+    },
+    "author": "You",
+    "license": "ISC",
+    "devDependencies": {
+      "electron": "latest"
+    },
+    "dependencies": {
+      "chart.js": "latest"
+    }
+  }
