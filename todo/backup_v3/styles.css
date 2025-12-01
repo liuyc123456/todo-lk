@@ -1,0 +1,1135 @@
+/* styles.css */
+/* 浅色主题变量 */
+:root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f3f3f3;
+    --bg-tertiary: #f9f9f9;
+    --text-primary: #333333;
+    --text-secondary: #666666;
+    --text-tertiary: #999999;
+    --border-color: #e5e5e5;
+    --accent-color: #0078D7;
+    --accent-hover: #005a9e;
+    --success-color: #107C10;
+    --warning-color: #FF8C00;
+    --danger-color: #dc3545;
+    --shadow-color: rgba(0, 0, 0, 0.03);
+    --transition-speed: 0.2s;
+}
+
+/* 深色主题变量 */
+:root.dark-mode {
+    --bg-primary: #1e1e1e;
+    --bg-secondary: #252526;
+    --bg-tertiary: #2d2d30;
+    --text-primary: #cccccc;
+    --text-secondary: #969696;
+    --text-tertiary: #6a6a6a;
+    --border-color: #3e3e42;
+    --accent-color: #0078D7;
+    --accent-hover: #106ebe;
+    --success-color: #107c10;
+    --warning-color: #ff8c00;
+    --danger-color: #e74c3c;
+    --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    user-select: none;
+    /* 禁止像网页一样选中文字 */
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+/* 左侧边栏：日历区 */
+.sidebar {
+    width: 360px;
+    background-color: var(--bg-primary);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 2px 0 10px var(--shadow-color);
+    z-index: 10;
+    transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+}
+
+/* 月历头部 */
+.calendar-header {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-left: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-primary);
+    transition: color var(--transition-speed) ease;
+}
+
+/* 月份导航按钮 */
+.nav-btn {
+    background: var(--bg-secondary);
+    border: none;
+    border-radius: 4px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
+    color: var(--text-primary);
+}
+
+.nav-btn:hover {
+    background: var(--bg-tertiary);
+}
+
+.nav-btn:active {
+    background: var(--border-color);
+}
+
+/* 日历网格容器 */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    /* 7列，对应周一到周日 */
+    gap: 2px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    max-height: 420px;
+    opacity: 1;
+    transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* 星期标题 (一、二、三...) */
+.weekday-header {
+    text-align: center;
+    font-size: 12px;
+    color: var(--text-secondary);
+    padding-bottom: 10px;
+    transition: color var(--transition-speed) ease;
+}
+
+/* 具体的每一天 */
+.day-cell {
+    height: 45px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 5px;
+    cursor: default;
+    border: 2px solid transparent;
+    /* 预留边框位置，防止抖动 */
+    position: relative;
+    transition: background var(--transition-speed) ease, border-color var(--transition-speed) ease, color var(--transition-speed) ease;
+    color: var(--text-primary);
+}
+
+/* Win10 风格交互：鼠标悬停 */
+.day-cell:hover {
+    background-color: var(--bg-secondary);
+    /* 浅灰背景 */
+    border-color: var(--border-color);
+    /* 浅灰边框 */
+}
+
+/* 今天的样式 */
+.day-cell.today {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.day-cell.today:hover {
+    background-color: var(--accent-hover);
+    /* 深一点的蓝 */
+}
+
+/* 任务圆点容器 */
+.dots-container {
+    display: flex;
+    gap: 2px;
+    margin-top: 4px;
+}
+
+/* 圆点样式 */
+.dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+}
+
+.dot.green {
+    background-color: var(--success-color);
+}
+
+/* 完成 */
+.dot.orange {
+    background-color: var(--warning-color);
+}
+
+/* 待办 */
+.dot.plus {
+    background: none;
+    color: var(--text-secondary);
+    font-size: 8px;
+    line-height: 4px;
+}
+
+/* 任务圆点样式（用于日历） */
+.task-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+}
+
+.task-dot.done {
+    background-color: var(--success-color);
+    /* 绿色 - 已完成 */
+}
+
+.task-dot.todo {
+    background-color: var(--warning-color);
+    /* 橙色 - 待办 */
+}
+
+/* 右侧主内容 */
+.main-content {
+    width: 400px;
+    min-width: 400px;
+    max-width: 400px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-tertiary);
+    overflow-y: auto;
+    transition: background-color var(--transition-speed) ease;
+}
+
+/* 选中日期的样式 */
+.day-cell.selected-day {
+    background-color: var(--bg-secondary) !important;
+    /* 浅灰选中背景 */
+    border-color: var(--accent-color) !important;
+    /* 蓝边框 */
+}
+
+/* 特殊处理：今天被选中 */
+.day-cell.today.selected-day {
+    background-color: var(--accent-hover) !important;
+    /* 深一点的蓝 */
+    border-color: white !important;
+    /* 白边框 */
+}
+
+/* 任务列表项 */
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px;
+    margin-bottom: 5px;
+    background-color: var(--bg-secondary);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+    border-left: 4px solid transparent;
+}
+
+.task-item:hover {
+    background-color: var(--bg-tertiary);
+}
+
+/* 置顶任务样式 */
+.task-item.pinned-task {
+    box-shadow: 0 2px 6px var(--shadow-color);
+}
+
+/* 任务列表中的状态点 */
+.status-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    margin-right: 10px;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: background-color var(--transition-speed) ease;
+}
+
+.status-dot.status-green {
+    background-color: var(--success-color);
+}
+
+/* 完成色 */
+.status-dot.status-orange {
+    background-color: var(--warning-color);
+}
+
+/* 待办色 */
+
+/* 删除图标样式 */
+.delete-dot {
+    width: 16px;
+    height: 16px;
+    margin-left: auto;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    text-align: center;
+    line-height: 16px;
+    font-size: 14px;
+    color: var(--text-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.6;
+}
+
+.delete-dot::before {
+    content: '🗑️';
+    font-weight: normal;
+}
+
+.delete-dot:hover {
+    transform: scale(1.2);
+    color: var(--danger-color);
+    opacity: 1;
+}
+
+/* 倒计时徽章样式 */
+.count-badge {
+    background: var(--danger-color);
+    color: white;
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 500;
+    margin-left: 8px;
+    transition: background-color var(--transition-speed) ease;
+}
+
+/* 分类统计徽章样式 */
+.category-badge {
+    display: inline-block;
+    color: white;
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-left: 6px;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    border: 2px solid transparent;
+}
+
+.category-badge:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px var(--shadow-color);
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+.category-badge.active {
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px currentColor;
+}
+
+.category-badge-all {
+    background: var(--text-secondary) !important;
+}
+
+.category-badge-all:hover {
+    background: var(--text-tertiary) !important;
+}
+
+/* 任务项倒计时显示 */
+.task-countdown {
+    font-size: 12px;
+    color: var(--danger-color);
+    margin-left: 8px;
+    font-weight: 500;
+    transition: color var(--transition-speed) ease;
+}
+
+/* 任务名称编辑输入框 */
+.task-edit-input {
+    border: 1px solid var(--accent-color);
+    border-radius: 3px;
+    padding: 2px 6px;
+    font-size: 14px;
+    background-color: var(--bg-primary);
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+    color: var(--text-primary);
+    transition: border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease, background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+.task-edit-input:focus {
+    border-color: var(--accent-hover);
+    box-shadow: 0 0 0 1px var(--accent-color);
+}
+
+.task-name {
+    cursor: text;
+    flex: 1;
+    color: var(--text-primary);
+    transition: color var(--transition-speed) ease;
+}
+
+/* styles.css (新增部分: 看板结构与动画) */
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: border-color var(--transition-speed) ease;
+}
+
+.icon-switcher-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-left: 10px;
+    transition: background var(--transition-speed) ease, color var(--transition-speed) ease;
+    color: var(--text-primary);
+}
+
+.icon-switcher-btn:hover {
+    background: var(--bg-secondary);
+}
+
+.dashboard-container {
+    position: relative;
+    overflow: hidden;
+    /* 隐藏切换时的溢出内容 */
+    height: 100%;
+    /* 确保容器有高度 */
+    background: var(--bg-primary);
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px var(--shadow-color);
+    transition: background-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.dashboard-panel {
+    position: absolute;
+    width: calc(100% - 60px);
+    /* 100% - 左右 padding */
+    height: calc(100% - 60px);
+    top: 30px;
+    left: 30px;
+
+    /* 关键的 CSS 动画设置 */
+    opacity: 0;
+    transform: translateX(100%);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+    visibility: hidden;
+    color: var(--text-primary);
+    transition: color var(--transition-speed) ease;
+}
+
+.dashboard-panel.active {
+    opacity: 1;
+    transform: translateX(0);
+    visibility: visible;
+}
+
+/* --- 卡片样式 --- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background-color: var(--bg-secondary);
+    padding: 20px;
+    border-radius: 6px;
+    text-align: center;
+    border-left: 5px solid var(--accent-color);
+    transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease;
+}
+
+.stat-card:nth-child(2) {
+    border-left-color: var(--success-color);
+}
+
+/* 第二张卡片绿色 */
+.stat-card:nth-child(3) {
+    border-left-color: var(--warning-color);
+}
+
+/* 第三张卡片橙色 */
+
+.stat-label {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+    transition: color var(--transition-speed) ease;
+}
+
+.stat-number {
+    font-size: 36px;
+    font-weight: 200;
+    margin: 5px 0 0 0;
+    color: var(--text-primary);
+    transition: color var(--transition-speed) ease;
+}
+
+.detail-section {
+    margin-bottom: 20px;
+}
+
+.task-detail-list {
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.copy-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--bg-secondary);
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+    color: var(--text-primary);
+}
+
+.copy-btn:hover {
+    background-color: var(--border-color);
+}
+
+/* 图表控制按钮样式 */
+.chart-btn, .range-btn {
+    padding: 6px 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    cursor: pointer;
+    font-size: 12px;
+    transition: all var(--transition-speed);
+    color: var(--text-secondary);
+}
+
+.chart-btn:first-child, .range-btn:first-child {
+    border-radius: 4px 0 0 4px;
+}
+
+.chart-btn:last-child, .range-btn:last-child {
+    border-radius: 0 4px 4px 0;
+}
+
+.chart-btn + .chart-btn, .range-btn + .range-btn {
+    border-left: none;
+}
+
+.chart-btn.active, .range-btn.active {
+    background: var(--accent-color);
+    color: white;
+    border-color: var(--accent-color);
+}
+
+.chart-btn:hover:not(.active), .range-btn:hover:not(.active) {
+    background: var(--bg-tertiary);
+}
+
+.chart-type-switch, .chart-range-switch {
+    display: flex;
+}
+
+.suggestion-bubble {
+    position: fixed;
+    /* 使用固定定位，由JS控制位置 */
+    max-height: 180px;
+    overflow-y: auto;
+    background-color: rgba(255, 255, 255, 0.95);
+    /* 半透明背景 */
+    backdrop-filter: blur(5px);
+    /* Win10 风格的毛玻璃效果 */
+    border: 1px solid var(--border-color);
+    box-shadow: 0 -2px 10px var(--shadow-color);
+    z-index: 20;
+    padding: 10px 0;
+    border-radius: 4px;
+    width: 360px;
+
+    /* 默认隐藏，通过 JS 控制显示 */
+    display: none;
+    transition: background-color var(--transition-speed) ease, border-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+/* 深色模式下的suggestion-bubble */
+:root.dark-mode .suggestion-bubble {
+    background-color: rgba(32, 33, 36, 0.95);
+    border-color: var(--border-color);
+    box-shadow: 0 -2px 10px var(--shadow-color);
+}
+
+
+
+/* 深色模式下的分类徽章 */
+:root.dark-mode .category-badge:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 深色模式下的添加分类按钮 */
+:root.dark-mode .add-category-btn {
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+}
+
+:root.dark-mode .add-category-btn:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* 深色模式下的活跃分类徽章 */
+:root.dark-mode .category-badge.active {
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+/* 深色模式下的今天选中样式 */
+:root.dark-mode .day-cell.today.selected-day {
+    border-color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.suggestion-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+    color: var(--text-primary);
+}
+
+.suggestion-item:hover {
+    background-color: var(--bg-secondary);
+    /* 悬停高亮 */
+}
+
+.suggestion-category {
+    font-size: 12px;
+    color: var(--accent-color);
+    /* 突出显示分类 */
+    background: var(--bg-secondary);
+    padding: 2px 6px;
+    border-radius: 3px;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+/* styles.css (新增：设置面板样式) */
+
+/* 设置按钮 */
+.settings-icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0 10px;
+    margin-right: -10px;
+    /* 拉近与标题的距离 */
+    transition: transform var(--transition-speed), color var(--transition-speed) ease;
+    color: var(--text-primary);
+}
+
+.settings-icon-btn:hover {
+    transform: rotate(30deg);
+}
+
+/* 模态框背景 */
+.settings-modal {
+    display: none;
+    /* 默认隐藏 */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    justify-content: center;
+    align-items: center;
+}
+
+/* 模态框内容 */
+.settings-content {
+    background-color: var(--bg-primary);
+    padding: 20px;
+    border-radius: 8px;
+    width: 380px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    transition: background-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 10px;
+    transition: border-color var(--transition-speed) ease;
+}
+
+.close-btn {
+    font-size: 28px;
+    font-weight: 200;
+    cursor: pointer;
+    line-height: 20px;
+    color: var(--text-primary);
+    transition: color var(--transition-speed) ease;
+}
+
+.setting-item {
+    margin-bottom: 15px;
+}
+
+.setting-item label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+    font-size: 14px;
+    transition: color var(--transition-speed) ease;
+}
+
+.setting-item input[type="text"],
+.setting-item input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    box-sizing: border-box;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: border-color var(--transition-speed) ease, background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+.setting-item input[type="number"] {
+    width: 60px;
+    text-align: center;
+}
+
+.path-group {
+    display: flex;
+    gap: 10px;
+}
+
+.path-group input {
+    flex-grow: 1;
+}
+
+.action-btn,
+.save-btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+    font-weight: 500;
+    font-size: 12px;
+}
+
+.action-btn {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.action-btn:hover {
+    background-color: var(--border-color);
+}
+
+.save-btn {
+    background-color: var(--accent-color);
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+    padding: 8px 12px;
+}
+
+.save-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+.hint {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    margin-top: 5px;
+    transition: color var(--transition-speed) ease;
+}
+
+/* 任务分类池样式 */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.category-item {
+    height: 28px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    position: relative;
+    overflow: hidden;
+    padding: 2px 6px;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+    user-select: none;
+}
+
+.category-item:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px var(--shadow-color);
+}
+
+/* 添加分类按钮特殊样式 */
+.add-category-btn {
+    font-size: 16px !important;
+    font-weight: bold;
+    border: 2px dashed rgba(255, 255, 255, 0.5);
+    background: linear-gradient(135deg, var(--text-secondary), var(--text-tertiary)) !important;
+}
+
+.add-category-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px var(--shadow-color);
+    border-color: rgba(255, 255, 255, 0.8);
+}
+
+.category-item.editable {
+    cursor: text;
+}
+
+.category-item.delete {
+    background: linear-gradient(135deg, var(--danger-color), #ee5a52);
+}
+
+.category-item.delete::before {
+    content: "×";
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* 颜色选择器样式 */
+.color-picker {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--bg-primary);
+    border-radius: 8px;
+    box-shadow: 0 4px 20px var(--shadow-color);
+    padding: 16px;
+    z-index: 1001;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    min-width: 200px;
+    animation: fadeIn 0.2s ease-out;
+    transition: background-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.color-option {
+    width: 40px;
+    height: 40px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all var(--transition-speed) ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    font-size: 18px;
+}
+
+.color-option:hover {
+    transform: scale(1.1);
+    border-color: var(--accent-color);
+    box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.color-option.custom {
+    background: linear-gradient(135deg, var(--bg-secondary), var(--border-color));
+    color: var(--text-secondary);
+    border: 2px dashed var(--border-color);
+}
+
+.color-option.custom:hover {
+    background: linear-gradient(135deg, var(--border-color), var(--text-tertiary));
+    border-color: var(--accent-color);
+}
+
+/* 分类右键菜单样式 */
+.category-context-menu {
+    background: var(--bg-primary);
+    border-radius: 4px;
+    box-shadow: 0 2px 10px var(--shadow-color);
+    border: 1px solid var(--border-color);
+    min-width: 120px;
+    overflow: hidden;
+    transition: background-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease, border-color var(--transition-speed) ease;
+}
+
+.context-menu-item {
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 12px;
+    color: var(--text-primary);
+    transition: background-color var(--transition-speed) ease, color var(--transition-speed) ease;
+}
+
+.context-menu-item:hover {
+    background-color: var(--bg-secondary);
+}
+
+.context-menu-item.delete {
+    color: var(--danger-color);
+}
+
+.context-menu-item.delete:hover {
+    background-color: rgba(220, 53, 69, 0.1);
+}
+
+/* 任务分类抽屉样式 */
+.category-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: var(--bg-primary);
+    border-radius: 4px;
+    box-shadow: 0 2px 10px var(--shadow-color);
+    padding: 8px;
+    z-index: 1000;
+    transition: opacity var(--transition-speed) ease-out, transform var(--transition-speed) ease-out, background-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease, border-color var(--transition-speed) ease;
+    display: none;
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+    min-width: 340px;
+    max-width: 340px;
+    border: 1px solid var(--border-color);
+}
+
+.category-drawer.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.category-options {
+    display: flex;
+    gap: 6px;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.category-option {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all var(--transition-speed) ease;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.category-option:hover {
+    transform: scale(1.15);
+    border-color: var(--accent-color);
+    box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+.category-option.delete {
+    background: linear-gradient(135deg, var(--danger-color), #ee5a52);
+}
+
+.category-option.delete::before {
+    content: "×";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.category-option.delete:hover {
+    background: linear-gradient(135deg, #ff5252, #d32f2f);
+}
+
+/* 优化设置布局 */
+.settings-content {
+    background-color: var(--bg-primary);
+    padding: 24px;
+    border-radius: 8px;
+    width: 300px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px var(--shadow-color);
+}
+
+.setting-item {
+    margin-bottom: 18px;
+}
+
+.settings-header {
+    margin-bottom: 20px;
+}
+
+/* 自定义确认框样式 */
+.custom-confirm {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1002;
+    opacity: 0;
+    transition: opacity var(--transition-speed) ease-out;
+}
+
+.custom-confirm.show {
+    opacity: 1;
+}
+
+.confirm-dialog {
+    background: var(--bg-primary);
+    border-radius: 8px;
+    box-shadow: 0 4px 20px var(--shadow-color);
+    padding: 24px;
+    max-width: 400px;
+    width: 90%;
+    transform: scale(0.9);
+    transition: transform var(--transition-speed) ease-out, background-color var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+}
+
+.custom-confirm.show .confirm-dialog {
+    transform: scale(1);
+}
+
+.confirm-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+    transition: color var(--transition-speed) ease;
+}
+
+.confirm-message {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    line-height: 1.5;
+    transition: color var(--transition-speed) ease;
+}
+
+.confirm-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.confirm-btn {
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-speed);
+    border: none;
+}
+
+.confirm-btn-cancel {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+}
+
+.confirm-btn-cancel:hover {
+    background-color: var(--border-color);
+}
+
+.confirm-btn-confirm {
+    background-color: var(--accent-color);
+    color: white;
+}
+
+.confirm-btn-confirm:hover {
+    background-color: var(--accent-hover);
+}
+
+.confirm-btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.confirm-btn-danger:hover {
+    background-color: #c0392b;
+}
+
+/* 置顶按钮样式 */
+.pin-icon {
+    font-size: 14px;
+    margin-right: 8px;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: all var(--transition-speed);
+    flex-shrink: 0;
+    color: var(--text-secondary);
+}
+
+.pin-icon:hover {
+    opacity: 1;
+    transform: scale(1.2);
+    color: var(--text-primary);
+}
+
+.pin-icon.pinned {
+    opacity: 1;
+    color: #FFD700;
+    text-shadow: 0 0 2px var(--shadow-color);
+}

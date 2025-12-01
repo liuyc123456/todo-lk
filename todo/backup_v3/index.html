@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>工作项目记录</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- 设置模态框 -->
+    <div id="settings-modal" class="settings-modal">
+        <div class="settings-content">
+            <div class="settings-header">
+                <h3 style="font-size: 14px; margin: 0;">系统设置</h3>
+                <button id="close-settings-btn" class="close-btn" style="font-size: 16px; width: 24px; height: 24px;">×</button>
+            </div>
+            <div class="setting-item">
+                <div style="display: flex; gap: 10px; align-items: center; margin-bottom: 10px;">
+                    <button id="select-path-btn" class="action-btn" style="flex: 1;">选择备份路径</button>
+                    <button id="export-year-data-btn" class="action-btn" style="flex: 1;">年数据导出</button>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <label for="backup-days-input" style="font-size: 12px; color: #666;">保留天数：</label>
+                    <input type="number" id="backup-days-input" min="1" max="365" style="width: 60px; padding: 4px; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <p class="hint" style="margin-top: 8px; font-size: 11px; color: #999;">系统将保留最近 N 天的每日备份文件（如设置为 1，将保留今天和昨天的）。</p>
+            </div>
+            
+            <!-- 任务分类池 -->
+            <div class="setting-item" style="margin-top: 20px;">
+                <label style="font-size: 12px; color: #666;">任务分类管理</label>
+                <div class="category-grid" id="category-grid">
+                    <!-- 分类容器将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            
+            <div class="settings-footer">
+                <button id="save-settings-btn" class="save-btn">保存设置</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 自定义时段选择器 -->
+    <div id="custom-range-modal" class="settings-modal" style="display: none;">
+        <div class="settings-content" style="width: 320px;">
+            <div class="settings-header">
+                <h3 style="font-size: 14px; margin: 0;">选择统计时段</h3>
+                <button id="close-range-modal-btn" class="close-btn" style="font-size: 16px; width: 24px; height: 24px;">×</button>
+            </div>
+            <div class="setting-item">
+                <label style="font-size: 12px; color: #666;">开始日期</label>
+                <input type="date" id="custom-start-date" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-top: 5px;">
+            </div>
+            <div class="setting-item">
+                <label style="font-size: 12px; color: #666;">结束日期</label>
+                <input type="date" id="custom-end-date" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; margin-top: 5px;">
+            </div>
+            <div class="settings-footer">
+                <button id="apply-custom-range-btn" class="save-btn">应用</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="sidebar">
+        <div class="calendar-header">
+            <button id="prev-month-btn" class="nav-btn">◀</button>
+            <span id="current-month"></span>
+            <button id="next-month-btn" class="nav-btn">▶</button>
+            <button class="settings-icon-btn" id="open-settings-btn">⚙️</button>
+        </div>
+
+        <div id="calendar-grid" class="calendar-grid"></div>
+
+        <h3 id="daily-task-title" style="font-size: 14px; color: #666; margin-bottom: 10px; cursor: pointer;" title="点击复制当日任务">日报</h3>
+        <div style="flex: 1; overflow-y: auto;" id="daily-task-list">
+        </div>
+
+        <div style="margin-top: 20px; position: relative;" id="input-container">
+            <div id="suggestion-bubble" class="suggestion-bubble">
+            </div>
+            <input type="text" id="task-input" placeholder="添加任务 (回车默认为今日待办)"...
+                style="width: 360px; padding: 10px; box-sizing: border-box; border: 1px solid var(--border-color); border-radius: 4px; background-color: var(--bg-primary); color: var(--text-primary);">
+        </div>
+
+        <!-- 任务分类抽屉 -->
+        <div id="category-drawer" class="category-drawer">
+            <div class="category-options" id="category-options">
+                <!-- 分类选项将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="dashboard-header">
+            <h2 style="font-weight: 400; margin: 0; font-size: 18px;">
+                <span id="current-view-name" style="cursor: pointer;" title="点击切换看板">目标看板</span>
+                <button id="view-switcher" class="icon-switcher-btn" title="切换看板">🔄</button>
+                <button id="theme-toggle" class="icon-switcher-btn" title="切换主题">🌙</button>
+                <div id="countdown-display" class="countdown-display" style="font-size: 14px; margin-left: 10px; color: var(--text-secondary); display: inline-block;"></div>
+            </h2>
+        </div>
+
+        <div class="dashboard-container">
+            <div id="TargetPanel" class="dashboard-panel active">
+                <div class="detail-section">
+                    <h3>待办任务</h3>
+                    <div id="weekly-todo-list" class="task-detail-list">
+                        <p style="color: #999; text-align: center; padding-top: 20px;">数据加载中...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="AchievementPanel" class="dashboard-panel">
+                <div class="chart-controls" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <div class="chart-type-switch">
+                        <button class="chart-btn active" data-type="pie">饼状图</button>
+                        <button class="chart-btn" data-type="bar">柱状图</button>
+                    </div>
+                    <div class="chart-range-switch">
+                        <button class="range-btn" data-range="custom" id="custom-range-btn">时段</button>
+                        <button class="range-btn active" data-range="week">本周</button>
+                        <button class="range-btn" data-range="month">本月</button>
+                        <button class="range-btn" data-range="year">本年</button>
+                    </div>
+                </div>
+                
+                <div class="detail-section">
+                    <h3 id="chart-title">本周成果统计</h3>
+                    <div style="position: relative; height: 300px;">
+                        <canvas id="category-chart"></canvas>
+                    </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <script src="renderer.js"></script>
+</body>
+
+</html>
